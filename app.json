@@ -1,0 +1,116 @@
+{
+  "expo": {
+    "name": "luno-phone",
+    "slug": "luno-phone",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#07090f",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.lakatoscselefant.lunophone",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio",
+          "audio"
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.hu.luno.phone",
+          "group.hu.luno.phone"
+        ]
+      }
+    },
+    "android": {
+      "package": "hu.luno.phone",
+      "adaptiveIcon": {
+        "backgroundColor": "#07090f",
+        "foregroundImage": "./assets/logo.png"
+      },
+      "permissions": [
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": true
+        }
+      ],
+      [
+        "expo-widgets",
+        {
+          "groupIdentifier": "group.hu.luno.phone",
+          "widgets": [
+            {
+              "name": "NowPlayingWidget",
+              "displayName": "Luno – Most szól",
+              "description": "A szóló szám és a lejátszásvezérlők",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "./src/widgets/NowPlayingWidget.js"
+              }
+            }
+          ]
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          },
+          "ios": {
+            "infoPlist": {
+              "NSAppTransportSecurity": {
+                "NSAllowsArbitraryLoads": true
+              }
+            }
+          }
+        }
+      ],
+      "expo-font",
+      "expo-asset",
+      "expo-widgets",
+      "expo-status-bar"
+    ],
+    "owner": "lakatoscselefant",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "extra": {
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "ExpoWidgetsTarget",
+                  "bundleIdentifier": "com.lakatoscselefant.lunophone.ExpoWidgetsTarget",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.hu.luno.phone"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "aa0a243e-a5b9-4344-8e7c-09e04bc4da53"
+      }
+    },
+    "updates": {},
+    "scheme": "luno"
+  }
+}
