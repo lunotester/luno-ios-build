@@ -26,10 +26,18 @@ jobs:
       - name: Prebuild iOS native folder
         run: npx expo prebuild --platform ios --clean
 
+      - name: Debug ios folder
+        run: |
+          pwd
+          ls -la
+          ls -la ios
+          cd ios && xcodebuild -list
+
       - name: Build unsigned archive
         run: |
           WORKSPACE=$(ls ios/*.xcworkspace | head -n 1)
           SCHEME=$(basename "$WORKSPACE" .xcworkspace)
+          echo "WORKSPACE=$WORKSPACE SCHEME=$SCHEME"
           xcodebuild \
             -workspace "$WORKSPACE" \
             -scheme "$SCHEME" \
