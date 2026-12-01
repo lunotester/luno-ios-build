@@ -26,6 +26,16 @@ jobs:
       - name: Prebuild iOS native folder
         run: npx expo prebuild --platform ios --clean
 
+      - name: Select newest Xcode 26
+        run: |
+          ls /Applications | grep -i xcode
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -z "$XC" ]; then echo "Nincs Xcode 26 ezen a runneren"; exit 1; fi
+          echo "Using $XC"
+          sudo xcode-select -s "$XC/Contents/Developer"
+          xcodebuild -version
+          swift --version
+
       - name: Debug ios folder
         run: |
           pwd
