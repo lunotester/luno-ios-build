@@ -2,10 +2,15 @@ name: Build Unsigned iOS IPA
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner (macos-15-intel, macos-14, macos-15)"
+        default: "macos-15-intel"
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -20,9 +25,6 @@ jobs:
 
       - name: Prebuild iOS native folder
         run: npx expo prebuild --platform ios --clean
-
-      - name: Install CocoaPods
-        run: cd ios && pod install
 
       - name: Build unsigned archive
         run: |
